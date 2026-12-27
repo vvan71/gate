@@ -347,7 +347,7 @@ def check_one(node, session):
                 "type": asn.get("type"),
                 "is_datacenter": exit_info.get("is_datacenter"),
             }
-            out["residential"] = classify_network(out["host"], org, exit_info.get("is_datacenter"))             privacy = exit_info.get("privacy") or {}             out["exit"]["privacy"] = privacy             flagged = [k for k in ("is_vpn", "is_proxy", "is_hosting", "is_tor", "is_anonymous") if privacy.get(k)]             if exit_info.get("is_datacenter"):                 flagged.append("is_datacenter")             if ok and flagged:                 out["success"] = False                 out["status"] = "failed"                 out["error"] = "purity filter: " + ",".join(flagged)
+            out["residential"] = classify_network(out["host"], org, exit_info.get("is_datacenter")); privacy = exit_info.get("privacy") or {}; out["exit"]["privacy"] = privacy; flagged = [k for k in ("is_vpn", "is_proxy", "is_hosting", "is_tor", "is_anonymous") if privacy.get(k)] + (["is_datacenter"] if exit_info.get("is_datacenter") else []); out.update(success=False, status="failed", error="purity filter: " + ",".join(flagged)) if ok and flagged else None
         else:
             out["residential"] = classify_network(out["host"], None, None)
         return out
