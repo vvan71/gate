@@ -36,6 +36,7 @@ jobs:
           CHECK_WORKER: "https://autumn-forest-a12f.vvans000.workers.dev/check?sstp=vpn:vpn@"
           EDT_DOMAIN: "edt.minenewdoma.ccwu.cc"
           EDT_UUID: ${{ secrets.EDT_UUID }}
+          SUB_FILE: ${{ secrets.SUB_FILE }}
           CHECK_CONCURRENCY: "32"
           CHECK_TIMEOUT: "90"
 
