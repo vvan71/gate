@@ -372,7 +372,7 @@ def check_all(nodes, session):
 # 第 4 步: 生成网页数据
 # ---------------------------------------------------------------------------
 def build_outputs(results, raw_count, sstp_count, source):
-    available = [r for r in results if r.get("success")]
+    available = [r for r in results if r.get("success") and ((r.get("exit") or {}).get("country_code") or r.get("country_code")) in ("US", "JP")]  # only US/JP pure exits
     countries = {}
     for n in available:
         c = n["country"] or "未知"
