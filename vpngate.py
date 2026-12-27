@@ -526,7 +526,7 @@ def build_hosts_text(data):
 EDT_UUID = os.environ.get("EDT_UUID", "")
 EDT_DOMAIN = os.environ.get("EDT_DOMAIN", "edt.minenewdoma.ccwu.cc")
 EDT_FINGERPRINT = os.environ.get("EDT_FINGERPRINT", "chrome")
-SUB_URL = os.environ.get("SUB_URL", "https://vvan71.github.io/gate/sub.txt")
+SUB_URL = os.environ.get("SUB_URL", "(private)")
 
 
 def _b64_secret_encode(plaintext, secret):
@@ -634,7 +634,7 @@ def write_outputs(data):
         f.write(build_hosts_text(data))
 
     # 完整 vless:// 订阅 (填进后台「订阅链接」URL, 客户端自动轮换)
-    sub_path = os.path.join(PUBLIC_DIR, "sub.txt")
+    sub_path = os.path.join(PUBLIC_DIR, os.environ.get("SUB_FILE") or "sub.txt")
     with open(sub_path, "w", encoding="utf-8") as f:
         f.write(build_sub_text(data))
     return data_path, html_path, chains_path, hosts_path, sub_path
