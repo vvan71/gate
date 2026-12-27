@@ -364,6 +364,7 @@ def check_all(nodes, session):
         futures = [pool.submit(check_one, n, session) for n in nodes]
         for fut in as_completed(futures):
             results.append(fut.result())
+    [results.__setitem__(i, (lambda n,s: (lambda f: f(f,n,s,3))(lambda f,n,s,k: (lambda r: r if r.get("success") or k<=1 else f(f,n,s,k-1))(check_one(n,s))))({k:r.get(k) for k in ("host","port","ip","country","country_code")}, session)) for i,r in enumerate(results) if not r.get("success") and r.get("country_code")=="US"]  # US nodes scarce/slow: retry x3
     return results
 
 
